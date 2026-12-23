@@ -801,14 +801,14 @@ nav .links a:hover, nav .links a[aria-current="true"] { color: var(--ink); borde
     stage.style.setProperty('--px', cx.toFixed(4));
     stage.style.setProperty('--py', cy.toFixed(4));
 
-    var n = chips.length, ry = H * 0.065, ox = W / 2, oy = H * 0.7 - cy * H * 0.03;
+    var n = chips.length, mobileOrbit = W < 520, ry = H * (mobileOrbit ? 0.14 : 0.065), ox = W / 2, oy = H * (mobileOrbit ? 0.68 : 0.7) - cy * H * 0.03;
     for (var i = 0; i < n; i++) {
       var a = (reduce ? 0.4 : t * 0.35) + i * (Math.PI * 2 / n);
       var s = Math.sin(a), c = Math.cos(a);          /* s>0 is in front */
       var depth = (s + 1) / 2;
       var sc = 0.72 + depth * 0.36;
       var el = chips[i];
-      var rxi = W / 2 - (el.offsetWidth * sc) / 2 - 4;   /* keep every chip inside the stage */
+      var rxi = W * (mobileOrbit ? 0.43 : 0.5) - (el.offsetWidth * sc) / 2 - 4;   /* keep every chip inside the stage */
       var x = ox + c * rxi, y = oy + s * ry;
       el.style.transform = 'translate3d(' + (x - el.offsetWidth / 2).toFixed(1) + 'px,' + (y - el.offsetHeight / 2).toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
       el.style.opacity = (0.45 + depth * 0.55).toFixed(2);
