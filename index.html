@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="Abhishek Punjabi">
+<meta name="robots" content="index,follow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Abhishek Punjabi | IT Infrastructure &amp; Modern Workplace Engineer</title>
 <meta name="description" content="IT infrastructure and modern workplace professional with 7+ years of experience across enterprise support, endpoint management, identity, Cisco networking and IT operations. Based in Brantford, Ontario.">
@@ -207,6 +209,21 @@ nav .links a:hover, nav .links a[aria-current="true"] { color: var(--ink); borde
 .erow p { color: #7C889D; font-size: 14px; margin-top: 4px; max-width: 70ch; }
 .erow.hit { background: #0B1830; box-shadow: none; border-color: var(--line) !important; outline: 1px solid var(--accent); outline-offset: -1px; }
 
+
+/* Recruiter impact snapshot */
+.impact-strip { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:22px 0 6px; }
+.impact-item { padding:18px; border:1px solid var(--line); border-radius:12px; background:linear-gradient(145deg,#0D1730,var(--bg2)); }
+.impact-item b { display:block; color:var(--accent); font:800 clamp(1.6rem,3vw,2.25rem)/1.1 var(--font-display); font-variant-numeric:tabular-nums; }
+.impact-item span { display:block; margin-top:7px; color:var(--muted); font-size:12px; line-height:1.4; }
+.workflow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:22px; }
+.workflow article { border:1px solid var(--line); background:var(--bg2); border-radius:12px; padding:18px; }
+.workflow .stepno { color:var(--accent); font:500 12px/1 var(--font-mono); letter-spacing:.1em; }
+.workflow h3 { margin:12px 0 8px; font-size:1.05rem; }
+.workflow p { color:var(--muted); font-size:13.5px; line-height:1.55; }
+.section-note { color:var(--muted); font-size:12px; margin-top:12px; }
+@media(max-width:760px) { .impact-strip { grid-template-columns:repeat(2,minmax(0,1fr)); } .workflow { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:420px) { .impact-item,.workflow article { padding:14px; } .workflow { gap:8px; } }
+
 /* Contact */
 .contact h2 { font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 800; margin-bottom: 20px; }
 .contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
@@ -265,7 +282,7 @@ nav .links a:hover, nav .links a[aria-current="true"] { color: var(--ink); borde
 <div class="wrap">
   <nav id="nav">
     <span class="mail">Abhishekpunjabi21@yahoo.com</span>
-    <span class="links"><a href="#now">Experience</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#how-i-work">How I Work</a><a href="#learning">Learning</a><a href="#earlier">Career</a><a href="#contact">Contact</a><a href="Abhishek_Punjabi_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span>
+    <span class="links"><a href="#highlights">Highlights</a><a href="#now">Experience</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#how-i-work">How I Work</a><a href="#learning">Learning</a><a href="#earlier">Career</a><a href="#contact">Contact</a><a href="Abhishek_Punjabi_Resume.pdf" target="_blank" rel="noopener">Résumé</a></span>
   </nav>
 
   <header class="hero">
@@ -387,6 +404,16 @@ nav .links a:hover, nav .links a[aria-current="true"] { color: var(--ink); borde
     </div>
   </header>
 
+  <section id="highlights" aria-label="Career highlights">
+    <div class="impact-strip rv">
+      <article class="impact-item"><b>7+</b><span>Years across enterprise IT support and operations</span></article>
+      <article class="impact-item"><b>800+</b><span>Employee environment supported during hardware refresh work</span></article>
+      <article class="impact-item"><b>400+</b><span>Incidents and requests handled monthly at SE Health</span></article>
+      <article class="impact-item"><b>40–50</b><span>Daily support tickets handled in hospital IT</span></article>
+    </div>
+    <p class="section-note">Experience figures reflect the environments and workloads described in the roles below.</p>
+  </section>
+
   <section id="now">
     <div class="sec-head rv">
       <p class="eyebrow">Right now</p>
@@ -452,6 +479,12 @@ nav .links a:hover, nav .links a[aria-current="true"] { color: var(--ink); borde
     <div class="sec-head rv">
       <p class="eyebrow">Operational approach</p>
       <h2>How I <span class="hl">work</span></h2>
+    </div>
+    <div class="workflow">
+      <article><span class="stepno">01 / ASSESS</span><h3>Understand impact</h3><p>Confirm the symptoms, affected users or services, urgency and business impact before changing anything.</p></article>
+      <article><span class="stepno">02 / INVESTIGATE</span><h3>Find the cause</h3><p>Use available logs, monitoring, endpoint tools and network checks to narrow down the issue.</p></article>
+      <article><span class="stepno">03 / RESOLVE</span><h3>Work safely</h3><p>Apply approved fixes, follow change processes and involve the right teams when escalation is needed.</p></article>
+      <article><span class="stepno">04 / IMPROVE</span><h3>Document &amp; prevent</h3><p>Record the resolution, update useful knowledge and identify follow-up actions that reduce repeat incidents.</p></article>
     </div>
     <div class="tags how-tags"><span>Change Control</span><span>Runbooks &amp; SOPs</span><span>Root-Cause Analysis</span><span>Security &amp; Compliance</span></div>
   </section>
