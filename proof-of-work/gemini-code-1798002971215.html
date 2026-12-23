@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intune / Autopilot Readiness Checklist | Abhishek Punjabi</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b1120; color: #e2e8f0; margin: 0; padding: 2rem 1rem; line-height: 1.6; }
+    .container { max-width: 820px; margin: 0 auto; background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 2rem; }
+    a.back { color: #38bdf8; text-decoration: none; font-size: 0.9rem; display: inline-block; margin-bottom: 1.25rem; }
+    a.back:hover { text-decoration: underline; }
+    h1 { margin: 0 0 0.5rem; font-size: 1.5rem; color: #f8fafc; }
+    h2 { font-size: 1.15rem; color: #38bdf8; margin-top: 1.75rem; border-bottom: 1px solid #1f2937; padding-bottom: 0.35rem; }
+    p.meta { color: #94a3b8; font-size: 0.95rem; margin-top: 0; }
+    ul { padding-left: 1.25rem; }
+    li { margin-bottom: 0.4rem; }
+    .note { margin-top: 1.5rem; padding: 0.85rem 1rem; background: #1e293b; border-left: 3px solid #38bdf8; border-radius: 4px; font-size: 0.9rem; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="../index.html#projects">&larr; Back to Portfolio</a>
+    <h1>Intune / Autopilot Readiness Checklist</h1>
+    <p class="meta">A generic, sanitized planning checklist for a Windows device rollout. Adapt it to your organization's approved standards and change process.</p>
+
+    <h2>Before Enrollment</h2>
+    <ul>
+      <li>&#9744; Confirm device model, serial number, and ownership/asset record.</li>
+      <li>&#9744; Confirm the device is supported and firmware is current.</li>
+      <li>&#9744; Confirm the intended user, deployment profile, and enrollment method.</li>
+      <li>&#9744; Verify the device is correctly assigned in the approved Autopilot workflow.</li>
+      <li>&#9744; Confirm network access to required Microsoft enrollment and management services.</li>
+      <li>&#9744; Confirm licensing and required identity prerequisites with the administrator.</li>
+    </ul>
+
+    <h2>Enrollment and Configuration</h2>
+    <ul>
+      <li>&#9744; Complete the approved Autopilot out-of-box experience.</li>
+      <li>&#9744; Confirm the device joins the intended Entra ID state.</li>
+      <li>&#9744; Confirm Intune enrollment and check-in.</li>
+      <li>&#9744; Validate configuration profiles, compliance policies, and security baselines.</li>
+      <li>&#9744; Confirm required applications install successfully.</li>
+      <li>&#9744; Validate endpoint protection, firewall, and encryption status.</li>
+    </ul>
+
+    <h2>User Handoff</h2>
+    <ul>
+      <li>&#9744; Test sign-in and MFA using the user's approved method.</li>
+      <li>&#9744; Validate core business apps, email, collaboration, and printing as applicable.</li>
+      <li>&#9744; Confirm update status and restart requirements.</li>
+      <li>&#9744; Record asset assignment and deployment outcome in the approved system.</li>
+      <li>&#9744; Share support guidance and close the deployment task with notes.</li>
+    </ul>
+
+    <h2>Operational Safeguards</h2>
+    <ul>
+      <li>Follow documented change approval and rollback procedures.</li>
+      <li>Use least privilege; do not place credentials, tenant IDs, device identifiers, or customer data in public examples.</li>
+      <li>Record exceptions and escalate policy or security failures rather than bypassing controls.</li>
+    </ul>
+
+    <div class="note"><strong>Note:</strong> This is a portfolio demonstration checklist, not an official Microsoft or employer procedure.</div>
+  </div>
+</body>
+</html>
