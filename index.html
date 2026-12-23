@@ -8,7 +8,9 @@
 <meta name="theme-color" content="#060A12">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Abhishek Punjabi | IT Infrastructure &amp; Modern Workplace Engineer">
-<meta property="og:description" content="7+ years across enterprise IT support, infrastructure, endpoint management and networking. Brantford, Ontario.">
+<meta property="og:description" content="IT Infrastructure &amp; Modern Workplace Engineer | Network reliability, zero-touch endpoint provisioning, identity and access controls. Brantford, Ontario.">
+<meta name="twitter:title" content="Abhishek Punjabi | IT Infrastructure &amp; Modern Workplace Engineer">
+<meta name="twitter:description" content="Network reliability, zero-touch endpoint provisioning, identity and access controls. 7+ years in enterprise IT.">
 <meta property="og:url" content="https://abbyshhek.github.io/Portfolio/">
 <meta property="og:image" content="https://abbyshhek.github.io/Portfolio/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -68,6 +70,12 @@ nav .mail { font: 400 13px/1.2 var(--font-mono); color: var(--muted); overflow-w
 nav .links { display: flex; gap: 20px; font: 500 12px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
 nav .links a { color: var(--muted); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
 nav .links a:hover, nav .links a[aria-current="true"] { color: var(--ink); border-color: var(--accent); }
+.how-tags { margin-top: 4px; }
+.outcome { margin-top: 14px; color: #C9D3E4 !important; font-size: 14px; line-height: 1.55; }
+.outcome strong { color: var(--ok); font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.proof { margin-top: 8px; font: 500 12px/1.5 var(--font-mono); }
+.proof a { text-decoration: none; border-bottom: 1px solid #2A5D80; padding-bottom: 2px; }
+.proof a:hover { color: var(--ink); }
 @media (max-width: 560px) { nav .mail { display: none; } nav .links { gap: 12px; width: 100%; justify-content: flex-start; flex-wrap: wrap; } }
 
 /* Hero */
@@ -264,7 +272,7 @@ nav .links a:hover, nav .links a[aria-current="true"] { color: var(--ink); borde
     <div>
       <p class="hello">Hello! I'm</p>
       <h1>ABHISHEK<br>PUNJABI</h1>
-      <p class="sumline">7+ years supporting enterprise IT across infrastructure, endpoint management, identity and networking. Focused on reliable operations and practical automation. Based in Brantford, Ontario.</p>
+      <p class="sumline">7+ years across enterprise IT, focused on network reliability, zero-touch endpoint provisioning and identity &amp; access controls. Targeting IT Infrastructure, Modern Workplace and Cloud Operations roles. Based in Brantford, Ontario.</p>
     </div>
 
     <div class="stage" id="stage">
@@ -371,8 +379,9 @@ nav .links a:hover, nav .links a[aria-current="true"] { color: var(--ink); borde
         <div class="now-pill quiet"><span>Current: IT Support Engineer · Emerson Electric</span></div>
       </div>
       <div class="cta">
-        <a class="btn primary" href="https://www.linkedin.com/in/abhishekpunjabi12/" target="_blank" rel="noopener">LinkedIn</a>
-        <button class="btn copy" type="button" data-target="email">Copy email</button><a class="btn" href="Abhishek_Punjabi_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+        <a class="btn primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Abhishekpunjabi21%40yahoo.com" target="_blank" rel="noopener">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/abhishekpunjabi12/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="Abhishek_Punjabi_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
       </div>
     </div>
   </header>
@@ -438,6 +447,14 @@ nav .links a:hover, nav .links a[aria-current="true"] { color: var(--ink); borde
     </div>
   </section>
 
+  <section id="how-i-work">
+    <div class="sec-head rv">
+      <p class="eyebrow">Operational approach</p>
+      <h2>How I <span class="hl">work</span></h2>
+    </div>
+    <div class="tags how-tags"><span>Change Control</span><span>Runbooks &amp; SOPs</span><span>Root-Cause Analysis</span><span>Security &amp; Compliance</span></div>
+  </section>
+
   <section id="work">
     <div class="head2 rv">
       <div class="sec-head" style="margin:0"><p class="eyebrow">Projects behind the skills</p><h2>Hands-on <span class="hl">work</span></h2></div>
@@ -449,7 +466,9 @@ nav .links a:hover, nav .links a[aria-current="true"] { color: var(--ink); borde
           <div class="n">01 / 04 <span class="match">MATCHES YOUR PICK</span></div>
           <h3>Enterprise hardware refresh</h3>
           <dl class="facts"><dt>Scope</dt><dd>800+ employees. Dell laptops, desktops, monitors and peripherals.</dd><dt>My part</dt><dd>Coordinated deployment and handled provisioning, enrollment and troubleshooting with Intune, Autopilot and SCCM/MECM.</dd></dl>
+          <p class="outcome"><strong>Outcome:</strong> Supported consistent provisioning and user-ready handoff across an 800+ employee environment.</p>
           <div class="tools"><span>Intune</span><span>Autopilot</span><span>SCCM/MECM</span><span>Dell</span></div>
+          <p class="proof"><a href="proof-of-work/powershell-endpoint-health-check.ps1" target="_blank" rel="noopener">View PowerShell endpoint health-check ↗</a></p>
         </div>
         <div class="vis"><div class="flow"><span class="step">New hardware</span><span class="arr">&rarr;</span><span class="step">Image / Autopilot</span><span class="arr">&rarr;</span><span class="step">Apps deployed</span><span class="arr">&rarr;</span><span class="step last">User ready</span></div><div class="cap">Provisioning flow used during the refresh.</div></div>
       </article>
@@ -458,7 +477,9 @@ nav .links a:hover, nav .links a[aria-current="true"] { color: var(--ink); borde
           <div class="n">02 / 04 <span class="match">MATCHES YOUR PICK</span></div>
           <h3>Microsoft 365 and Intune device management</h3>
           <dl class="facts"><dt>Scope</dt><dd>Hybrid workplace on Microsoft 365.</dd><dt>My part</dt><dd>Supported Intune enrollment, Autopilot provisioning, Entra ID user provisioning, MFA and device compliance, plus Teams, Outlook, OneDrive and Office deployments.</dd></dl>
+          <p class="outcome"><strong>Outcome:</strong> Helped bring devices into managed enrollment, access-control and compliance workflows.</p>
           <div class="tools"><span>Entra ID</span><span>Intune</span><span>MFA</span><span>Teams</span></div>
+          <p class="proof"><a href="proof-of-work/intune-autopilot-readiness-checklist.md" target="_blank" rel="noopener">View sanitized Autopilot readiness checklist ↗</a></p>
         </div>
         <div class="vis"><div class="flow"><span class="step">Enroll</span><span class="arr">&rarr;</span><span class="step">Autopilot</span><span class="arr">&rarr;</span><span class="step">Intune policy</span><span class="arr">&rarr;</span><span class="step last">Compliant</span></div><div class="cap">How a new device reaches a user.</div></div>
       </article>
@@ -467,6 +488,7 @@ nav .links a:hover, nav .links a[aria-current="true"] { color: var(--ink); borde
           <div class="n">03 / 04 <span class="match">MATCHES YOUR PICK</span></div>
           <h3>Cisco Catalyst network upgrade</h3>
           <dl class="facts"><dt>Scope</dt><dd>Catalyst 9300L switch deployment and upgrade.</dd><dt>My part</dt><dd>Helped configure switches, VLAN assignments and ports. Tested connectivity, verified cabling, activated ports and updated network documentation and asset records.</dd></dl>
+          <p class="outcome"><strong>Outcome:</strong> Validated switch and VLAN changes with connectivity checks and updated network records.</p>
           <div class="tools"><span>Cisco</span><span>VLAN</span><span>Documentation</span></div>
         </div>
         <div class="vis"><div class="pports" id="pports"></div><div class="cap">Ports tested, labelled and brought up.</div></div>
@@ -476,6 +498,7 @@ nav .links a:hover, nav .links a[aria-current="true"] { color: var(--ink); borde
           <div class="n">04 / 04 <span class="match">MATCHES YOUR PICK</span></div>
           <h3>Network printer deployment</h3>
           <dl class="facts"><dt>Scope</dt><dd>250+ HP, Epson, Ricoh and Zebra network printers.</dd><dt>My part</dt><dd>Installed and configured them with Active Directory, print servers and DHCP, and resolved driver, permission and print queue issues.</dd></dl>
+          <p class="outcome"><strong>Outcome:</strong> Integrated 250+ network printers into managed print services with directory, DHCP and queue troubleshooting.</p>
           <div class="tools"><span>Active Directory</span><span>Print servers</span><span>DHCP</span></div>
         </div>
         <div class="vis"><div class="flow"><span class="step">Print server</span><span class="arr">&rarr;</span><span class="step">AD permissions</span><span class="arr">&rarr;</span><span class="step">DHCP</span><span class="arr">&rarr;</span><span class="step last">Printer online</span></div><div class="cap">How each network printer was brought into service.</div></div>
@@ -512,6 +535,7 @@ nav .links a:hover, nav .links a[aria-current="true"] { color: var(--ink); borde
     <h2 class="rv">LET'S <span class="hl">CONNECT</span></h2>
     <div class="contact-row rv">
       <code id="email">Abhishekpunjabi21@yahoo.com</code>
+      <a class="btn primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Abhishekpunjabi21%40yahoo.com" target="_blank" rel="noopener">Email me</a>
       <button class="btn copy" type="button" data-target="email">Copy email</button>
       <a class="btn" href="https://www.linkedin.com/in/abhishekpunjabi12/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="Abhishek_Punjabi_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
     </div>
