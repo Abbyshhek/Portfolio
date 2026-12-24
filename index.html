@@ -185,6 +185,9 @@ nav .links a[href^="https://outlook.office.com"] { border-color: #3976A8; color:
 .port { background: none; border: 1px solid transparent; cursor: pointer; display: grid; justify-items: center; gap: 7px; padding: 10px 2px 8px; border-radius: 10px; transition: background .2s, border-color .2s, transform .2s; }
 .port:hover { background: #0E1730; transform: translateY(-2px); }
 .port[aria-pressed="true"] { background: #0F1C38; border-color: var(--accent); }
+.port.connected { background: #0B1726; border-color: #315477; }
+.port.connected .sock { border-color: #5C83A8; box-shadow: 0 0 10px #4FB3FF22; }
+.port.connected .pn { color: #C4D7EA; }
 .leds { display: flex; gap: 5px; }
 .led { width: 7px; height: 7px; border-radius: 50%; background: #1C2A44; }
 .led.l { background: var(--ok); box-shadow: 0 0 8px #3EE6A8AA; }
@@ -732,22 +735,22 @@ nav .links a[href^="https://outlook.office.com"] { border-color: #3976A8; color:
 
   /* ---------- skills data ---------- */
   var PORTS = [
-    { n: 'Microsoft Copilot', s: 'focus', tag: 'ai' },
-    { n: 'AI-assisted troubleshooting', s: 'focus', tag: 'ai' },
-    { n: 'PowerShell automation', s: 'focus', tag: 'powershell' },
-    { n: 'Azure and cloud', s: 'focus', tag: 'azure' },
-    { n: 'Cisco switching and VLANs', s: 'up', tag: 'cisco' },
-    { n: 'SolarWinds monitoring', s: 'up', tag: 'solarwinds' },
-    { n: 'Wi-Fi and wireless', s: 'up', tag: 'cisco' },
-    { n: 'Intune and Autopilot', s: 'up', tag: 'intune' },
-    { n: 'Entra ID and Microsoft 365', s: 'up', tag: 'entra' },
-    { n: 'Active Directory and GPO', s: 'up', tag: 'ad' },
-    { n: 'SCCM / MECM', s: 'up', tag: 'sccm' },
-    { n: 'Citrix and Remote Desktop', s: 'up', tag: 'citrix' },
-    { n: 'Endpoint security and MFA', s: 'up', tag: 'security' },
-    { n: 'ServiceNow and ITSM', s: 'up', tag: 'servicenow' },
-    { n: 'DNS, DHCP and VPN', s: 'up', tag: 'network' },
-    { n: 'Documentation and knowledge base', s: 'up', tag: 'docs' }
+    { n: 'Microsoft Copilot', s: 'focus', tag: 'ai', links: [1, 15] },
+    { n: 'AI-assisted troubleshooting', s: 'focus', tag: 'ai', links: [0, 4, 5] },
+    { n: 'PowerShell automation', s: 'focus', tag: 'powershell', links: [3, 7, 10] },
+    { n: 'Azure and cloud', s: 'focus', tag: 'azure', links: [2, 7, 8] },
+    { n: 'Cisco switching and VLANs', s: 'up', tag: 'cisco', links: [5, 6, 14] },
+    { n: 'SolarWinds monitoring', s: 'up', tag: 'solarwinds', links: [4, 6, 14] },
+    { n: 'Wi-Fi and wireless', s: 'up', tag: 'cisco', links: [4, 5, 14] },
+    { n: 'Intune and Autopilot', s: 'up', tag: 'intune', links: [8, 9, 10, 12] },
+    { n: 'Entra ID and Microsoft 365', s: 'up', tag: 'entra', links: [7, 9, 12] },
+    { n: 'Active Directory and GPO', s: 'up', tag: 'ad', links: [8, 10, 11, 12] },
+    { n: 'SCCM / MECM', s: 'up', tag: 'sccm', links: [2, 7, 9] },
+    { n: 'Citrix and Remote Desktop', s: 'up', tag: 'citrix', links: [9, 14] },
+    { n: 'Endpoint security and MFA', s: 'up', tag: 'security', links: [7, 8, 9, 13] },
+    { n: 'ServiceNow and ITSM', s: 'up', tag: 'servicenow', links: [12, 15] },
+    { n: 'DNS, DHCP and VPN', s: 'up', tag: 'network', links: [4, 5, 6, 11] },
+    { n: 'Documentation and knowledge base', s: 'up', tag: 'docs', links: [0, 13] }
   ];
   var SHORT = ['Copilot', 'AI support', 'PowerShell', 'Azure', 'Cisco', 'SolarWinds', 'Wi-Fi', 'Intune', 'Entra ID', 'Active Dir.', 'SCCM', 'Citrix', 'Security', 'ServiceNow', 'DNS / VPN', 'Docs'];
 
@@ -765,7 +768,10 @@ nav .links a[href^="https://outlook.office.com"] { border-color: #3976A8; color:
   function apply(i) {
     active = i;
     var btns = portsEl.children;
-    for (var k = 0; k < btns.length; k++) btns[k].setAttribute('aria-pressed', k === i ? 'true' : 'false');
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].setAttribute('aria-pressed', k === i ? 'true' : 'false');
+      btns[k].classList.remove('connected');
+    }
     tagged.forEach(function (el) { el.classList.remove('dim', 'hit'); });
     slides.forEach(function (s) { s.classList.remove('hitm'); });
     Array.prototype.forEach.call(pager.children, function (b) { b.classList.remove('ring'); });
@@ -783,8 +789,10 @@ nav .links a[href^="https://outlook.office.com"] { border-color: #3976A8; color:
     slides.forEach(function (s, k) {
       if (hasTag(s, p.tag)) { s.classList.add('hitm'); pager.children[k].classList.add('ring'); projs++; if (first < 0) first = k; }
     });
+    p.links.forEach(function (k) { if (btns[k]) btns[k].classList.add('connected'); });
+    var connectedNames = p.links.map(function (k) { return PORTS[k].n; });
     var st = p.s === 'focus' ? '<span class="fc">current learning focus</span>' : '<span class="up">professional experience</span>';
-    var msg = '<span class="name">Skill area ' + (i + 1) + '</span> &nbsp;' + st + '<br>' + p.n + '<br>' + roles + ' role' + (roles === 1 ? '' : 's') + ' and ' + projs + ' project' + (projs === 1 ? '' : 's') + ' highlighted. Tap the port again to clear.';
+    var msg = '<span class="name">Skill area ' + (i + 1) + '</span> &nbsp;' + st + '<br>' + p.n + '<br>' + roles + ' role' + (roles === 1 ? '' : 's') + ' and ' + projs + ' project' + (projs === 1 ? '' : 's') + ' highlighted.<br><span class="name">Connected skills:</span> ' + connectedNames.join(' · ') + '<br>Tap the port again to clear.';
     readout.innerHTML = msg;
   }
   PORTS.forEach(function (p, i) {
