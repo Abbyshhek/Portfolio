@@ -140,6 +140,49 @@ nav .links a[href^="https://outlook.office.com"] { border-color: #3976A8; color:
 @media(max-width:700px) { .netlab-body { grid-template-columns:minmax(0,1fr); } }
 
 
+
+/* Infrastructure command centre — all telemetry is illustrative demo content */
+.ops-center { margin: 28px 0 18px; border: 1px solid #294768; border-radius: 15px; overflow: hidden; background: linear-gradient(145deg,#0B1729,#070D18 75%); box-shadow: inset 0 1px 0 #FFFFFF0A,0 20px 55px -38px #4FB3FFAA; }
+.ops-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:13px 17px; background:#0E1A2B; border-bottom:1px solid #20334B; font:500 11px/1.4 var(--font-mono); letter-spacing:.08em; color:#9DB0C8; text-transform:uppercase; }
+.ops-head strong { color:#D8E9FA; font-weight:500; }
+.ops-demo { color:#FFCB78; border:1px solid #72552C; border-radius:99px; padding:4px 8px; font-size:9px; }
+.ops-grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(250px,.8fr); gap:14px; padding:16px; }
+.ops-panel { min-width:0; border:1px solid #20334B; border-radius:10px; background:#07101D; padding:14px; }
+.ops-label { display:flex; justify-content:space-between; gap:10px; margin-bottom:13px; color:#8FA5BF; font:500 10px/1.4 var(--font-mono); letter-spacing:.1em; text-transform:uppercase; }
+.topology { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px 7px; align-items:center; }
+.topo-node { min-width:0; min-height:74px; display:grid; align-content:center; justify-items:center; gap:6px; padding:8px 4px; border:1px solid #29445F; border-radius:8px; background:linear-gradient(160deg,#10233A,#091522); text-align:center; color:#D4E4F5; font:500 9px/1.3 var(--font-mono); position:relative; }
+.topo-node b { font-size:10px; font-weight:500; }
+.topo-node small { color:#8096B0; font-size:8px; }
+.topo-icon { width:25px; height:18px; border:1px solid #5C83A8; border-radius:4px; position:relative; box-shadow:inset 0 -5px 0 #18334D; }
+.topo-icon:after { content:""; position:absolute; left:4px; right:4px; top:5px; height:2px; background:repeating-linear-gradient(90deg,#4FB3FF 0 3px,transparent 3px 5px); }
+.topo-node.ap .topo-icon { width:20px; height:20px; border-radius:50%; box-shadow:0 0 13px #4FB3FF33; }
+.topo-node.ap .topo-icon:after { left:5px; right:5px; top:6px; height:6px; border:1px solid #4FB3FF; border-width:1px 1px 0; border-radius:50% 50% 0 0; background:none; }
+.topo-node.endpoint .topo-icon { width:19px; height:16px; border-radius:2px; box-shadow:none; }
+.topo-node.endpoint .topo-icon:after { top:17px; left:6px; right:6px; height:2px; background:#5C83A8; }
+.topo-node .led { position:absolute; top:7px; right:7px; width:5px; height:5px; border-radius:50%; background:var(--ok); box-shadow:0 0 7px #3EE6A899; }
+.topo-link { height:2px; background:linear-gradient(90deg,#25445F,#4FB3FF,#25445F); position:relative; overflow:hidden; border-radius:4px; }
+.topo-link:after { content:""; position:absolute; top:-2px; left:-7px; width:6px; height:6px; border-radius:50%; background:#D8F2FF; box-shadow:0 0 9px #4FB3FF; animation:topopacket 2s linear infinite; }
+.topo-link:nth-child(4n):after { animation-delay:-.7s; }
+.topo-branch { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; align-items:center; }
+.topo-caption { margin-top:12px; color:#71849D; font:400 9px/1.5 var(--font-mono); }
+@keyframes topopacket { to { left:calc(100% + 7px); } }
+.ops-terminal { display:grid; gap:10px; }
+.ops-screen { min-height:154px; max-height:190px; overflow:auto; padding:11px; border-radius:7px; background:#030811; color:#9DB0C8; font:400 10px/1.75 var(--font-mono); overflow-wrap:anywhere; }
+.ops-screen .prompt { color:#57C5FF; }
+.ops-screen .good { color:#53E2AE; }
+.ops-screen .dim { color:#71849D; }
+.ops-form { display:flex; gap:7px; }
+.ops-form input { min-width:0; flex:1; width:100%; border:1px solid #29445F; border-radius:6px; background:#030811; color:#EAF4FF; padding:9px; font:400 11px/1.3 var(--font-mono); }
+.ops-form button { border:1px solid #3976A8; border-radius:6px; background:#102A43; color:#D9ECFF; padding:8px 11px; font:500 10px/1 var(--font-mono); cursor:pointer; }
+.ops-form button:hover { border-color:var(--accent); background:#173454; }
+.ops-help { color:#71849D; font:400 9px/1.5 var(--font-mono); }
+.ops-feed { grid-column:1/-1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.ops-event { display:flex; align-items:flex-start; gap:9px; padding:10px; border:1px solid #20334B; border-radius:8px; background:#091321; color:#9DB0C8; font:400 10px/1.5 var(--font-mono); }
+.ops-event i { flex:none; width:7px; height:7px; margin-top:4px; border-radius:50%; background:var(--ok); box-shadow:0 0 8px #3EE6A877; }
+.ops-event strong { display:block; color:#D7E7F7; font-weight:500; }
+@media(max-width:760px) { .ops-grid { grid-template-columns:minmax(0,1fr); } .ops-feed { grid-column:auto; grid-template-columns:minmax(0,1fr); } }
+@media(prefers-reduced-motion:reduce) { .topo-link:after { animation:none; } }
+
 /* character animation */
 #torso { transform-origin: 200px 440px; animation: breathe 4s ease-in-out infinite; }
 @keyframes breathe { 50% { transform: scale(1.012, 1.02); } }
@@ -463,6 +506,43 @@ nav .links a[href^="https://outlook.office.com"] { border-color: #3976A8; color:
     </div>
   </section>
 
+
+  <section class="ops-center rv" aria-label="Interactive infrastructure command centre">
+    <div class="ops-head"><strong>ABP / INFRASTRUCTURE COMMAND CENTRE</strong><span class="ops-demo">ILLUSTRATIVE DEMO · NOT LIVE MONITORING</span></div>
+    <div class="ops-grid">
+      <div class="ops-panel">
+        <div class="ops-label"><span>01 / Conceptual network topology</span><span>● SIMULATED</span></div>
+        <div class="topology" aria-label="Conceptual flow from visitor to edge gateway, core switch, wireless access point and endpoint devices">
+          <div class="topo-node"><i class="led"></i><span class="topo-icon"></span><b>VISITOR</b><small>Client</small></div>
+          <div class="topo-link"></div>
+          <div class="topo-node"><i class="led"></i><span class="topo-icon"></span><b>EDGE</b><small>Gateway</small></div>
+          <div class="topo-link"></div>
+          <div class="topo-node"><i class="led"></i><span class="topo-icon"></span><b>CORE SWITCH</b><small>VLAN / LAN</small></div>
+          <div class="topo-link"></div>
+          <div class="topo-node ap"><i class="led"></i><span class="topo-icon"></span><b>WIRELESS AP</b><small>WLAN</small></div>
+          <div class="topo-link"></div>
+          <div class="topo-branch">
+            <div class="topo-node endpoint"><i class="led"></i><span class="topo-icon"></span><b>LAPTOP</b><small>Endpoint</small></div>
+            <div class="topo-node endpoint"><i class="led"></i><span class="topo-icon"></span><b>PHONE</b><small>Wireless client</small></div>
+            <div class="topo-node endpoint"><i class="led"></i><span class="topo-icon"></span><b>PRINTER</b><small>Network device</small></div>
+          </div>
+        </div>
+        <p class="topo-caption">Concept illustration only. This is not a map, live feed or representation of any employer network.</p>
+      </div>
+      <div class="ops-panel ops-terminal">
+        <div class="ops-label"><span>02 / Interactive terminal</span><span>ABP-SHELL</span></div>
+        <div class="ops-screen" id="opsOutput" role="status" aria-live="polite"><span class="good">● TERMINAL READY</span><br>Type <span class="prompt">help</span> to see available commands.<br><span class="dim">All responses are portfolio demo output.</span></div>
+        <form class="ops-form" id="opsForm"><input id="opsCommand" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="Enter command…" maxlength="30"><button type="submit">RUN ↵</button></form>
+        <p class="ops-help">Try: help · whoami · skills · projects · ping</p>
+      </div>
+      <div class="ops-feed">
+        <div class="ops-event"><i></i><span><strong>NETWORK FLOW</strong>Conceptual packet path visualized</span></div>
+        <div class="ops-event"><i></i><span><strong>WIRELESS LAYER</strong>Access point segment illustrated</span></div>
+        <div class="ops-event"><i></i><span><strong>ENDPOINT LAYER</strong>Client devices represented</span></div>
+      </div>
+    </div>
+  </section>
+
   <section id="highlights" aria-label="Career highlights">
     <div class="sec-head rv"><p class="eyebrow">Career snapshot</p><h2>Experience at a <span class="hl">glance</span></h2></div>
     <div class="impact-strip rv">
@@ -726,6 +806,38 @@ nav .links a[href^="https://outlook.office.com"] { border-color: #3976A8; color:
   }
   pingBtn.addEventListener('click', function () { runNetworkDemo('ping'); });
   traceBtn.addEventListener('click', function () { runNetworkDemo('trace'); });
+
+
+  /* ---------- interactive portfolio terminal (local demo only) ---------- */
+  var opsForm = document.getElementById('opsForm');
+  var opsCommand = document.getElementById('opsCommand');
+  var opsOutput = document.getElementById('opsOutput');
+  var opsHistory = [];
+  function runOpsCommand(raw) {
+    var cmd = raw.trim().toLowerCase();
+    if (!cmd) return;
+    var responses = {
+      help: 'Available commands: whoami, skills, projects, ping, clear, help',
+      whoami: 'Abhishek Punjabi — IT Support Engineer focused on infrastructure, networking and modern workplace operations. Based in Brantford, Ontario.',
+      skills: 'Hands-on: Cisco switching, VLANs, wireless access points, LAN troubleshooting, SolarWinds, Intune, Autopilot, SCCM/MECM, Active Directory and Entra ID.',
+      projects: 'Portfolio projects: manufacturing-site network support, endpoint provisioning, network printer deployment and infrastructure operations.',
+      ping: 'Simulated response from abhishek-portfolio.local: reachable in this demo. No real packets were sent.',
+      clear: ''
+    };
+    opsHistory.push({cmd:cmd, response:Object.prototype.hasOwnProperty.call(responses,cmd) ? responses[cmd] : 'Command not found. Type help to see the available commands.'});
+    if (cmd === 'clear') { opsHistory=[]; opsOutput.innerHTML='<span class="good">● SCREEN CLEARED</span><br><span class="dim">Type help to continue.</span>'; return; }
+    if (opsHistory.length > 5) opsHistory.shift();
+    opsOutput.textContent = '';
+    opsHistory.forEach(function(item) {
+      var line=document.createElement('div');
+      var prompt=document.createElement('span'); prompt.className='prompt'; prompt.textContent='visitor@abp:~$ ';
+      var command=document.createElement('span'); command.textContent=item.cmd;
+      var result=document.createElement('div'); result.className='good'; result.textContent=item.response;
+      line.appendChild(prompt); line.appendChild(command); opsOutput.appendChild(line); opsOutput.appendChild(result);
+    });
+    opsOutput.scrollTop=opsOutput.scrollHeight;
+  }
+  opsForm.addEventListener('submit',function(e){e.preventDefault();runOpsCommand(opsCommand.value);opsCommand.value='';});
 
   /* ---------- skills data ---------- */
   var PORTS = [
