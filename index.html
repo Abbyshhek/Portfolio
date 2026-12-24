@@ -91,6 +91,14 @@ nav .links a[href^="https://outlook.office.com"] { border-color: #3976A8; color:
 .proof a:hover { color: var(--ink); }
 @media (max-width: 560px) { nav .mail { display: none; } nav .links { gap: 7px; width: 100%; justify-content: flex-start; flex-wrap: wrap; } nav .links a { min-height: 36px; padding: 9px 10px; font-size: 10px; } }
 
+/* Distinct tab views */
+body.tab-mode section:not(.tab-active) { display: none; }
+body.tab-mode section.tab-active { display: block; animation: tabReveal .32s ease both; }
+@keyframes tabReveal { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+nav .links a[aria-current="page"] { color: var(--ink); border-color: var(--accent); background: linear-gradient(180deg,#173454,#10243D); box-shadow: 0 0 0 1px #4FB3FF30, 0 7px 22px -12px #4FB3FFCC; }
+@media (prefers-reduced-motion: reduce) { body.tab-mode section.tab-active { animation: none; } }
+
+
 /* Hero */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 440px) minmax(0, 1fr); gap: 8px 20px; align-items: center; padding-top: 28px; }
 .hello { font: 500 clamp(1rem, 1.8vw, 1.3rem)/1.2 var(--font-body); color: var(--muted); margin-bottom: 8px; }
@@ -317,13 +325,13 @@ nav .links a[href^="https://outlook.office.com"] { border-color: #3976A8; color:
 }
 </style>
 </head>
-<body>
+<body class="tab-mode">
 <div class="safe-band"></div>
 <div class="selbar" id="selbar" role="status"><span id="selText"></span><button type="button" id="selClear">Clear</button></div>
 <div class="progress" id="progress"></div>
 
 <div class="wrap">
-  <nav id="nav">
+  <nav id="nav" aria-label="Portfolio sections">
     <span class="mail">Abhishekpunjabi21@yahoo.com</span>
     <span class="links"><a href="#highlights">Highlights</a><a href="#now">Experience</a><a href="#emerson-case-study">Case Study</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#how-i-work">How I Work</a><a href="#learning">Learning</a><a href="#earlier">Career</a><a href="#contact">Contact</a><a href="https://outlook.office.com/mail/deeplink/compose?to=Abhishekpunjabi21%40yahoo.com&subject=Request%20for%20Your%20Resume&body=Hi%20Abhishek%2C%5Cn%5CnI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20learn%20more%20about%20your%20experience.%20Could%20you%20please%20send%20me%20your%20latest%20resume%3F%5Cn%5CnThank%20you%2C%20and%20I%20look%20forward%20to%20hearing%20from%20you.%5Cn%5CnBest%20regards%2C%5Cn%5BYour%20Name%5D" target="_blank" rel="noopener">Request Resume</a></span>
   </nav>
@@ -852,19 +860,51 @@ nav .links a[href^="https://outlook.office.com"] { border-color: #3976A8; color:
   } else rv.forEach(function (el) { el.classList.add('in'); });
 
   var nav = document.getElementById('nav'), prog = document.getElementById('progress');
+  var links = Array.prototype.slice.call(nav.querySelectorAll('.links a[href^="#"]'));
+  var tabGroups = {
+    highlights: ['netlab', 'highlights'],
+    now: ['now', 'earlier'],
+    'emerson-case-study': ['emerson-case-study'],
+    skills: ['skills'],
+    work: ['work'],
+    'how-i-work': ['how-i-work'],
+    learning: ['learning'],
+    contact: ['contact']
+  };
+  function setTab(id, shouldScroll) {
+    var key = id === 'earlier' ? 'now' : id;
+    if (!tabGroups[key]) key = 'highlights';
+    var visible = tabGroups[key];
+    Array.prototype.forEach.call(document.querySelectorAll('body.tab-mode section'), function (panel) {
+      panel.classList.toggle('tab-active', visible.indexOf(panel.id) > -1);
+    });
+    links.forEach(function (a) {
+      var href = a.getAttribute('href');
+      var current = href === '#' + key || (key === 'now' && href === '#earlier');
+      if (current) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (shouldScroll) {
+      var target = document.getElementById(visible[0]);
+      if (target) window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - 82), behavior: reduce ? 'auto' : 'smooth' });
+    }
+    onScroll();
+  }
   function onScroll() {
     var h = root.scrollHeight - window.innerHeight;
     prog.style.setProperty('--p', h > 0 ? (window.scrollY / h).toFixed(4) : 0);
     nav.classList.toggle('scrolled', window.scrollY > 10);
   }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  var links = Array.prototype.slice.call(nav.querySelectorAll('.links a'));
-  if ('IntersectionObserver' in window) {
-    var so = new IntersectionObserver(function (en) {
-      en.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id ? 'true' : 'false'); }); });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    ['now', 'skills', 'work', 'earlier', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) so.observe(el); });
-  }
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var id = a.getAttribute('href').slice(1);
+      setTab(id, true);
+      if (history && history.replaceState) history.replaceState(null, '', '#' + (id === 'earlier' ? 'now' : id));
+    });
+  });
+  var initialTab = (window.location.hash || '#highlights').slice(1);
+  setTab(initialTab, false);
 
   /* ---------- pointer ---------- */
   var tx = 0, ty = 0, cx = 0, cy = 0, lastMove = -1e9;
