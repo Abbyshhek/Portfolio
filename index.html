@@ -16,6 +16,8 @@
 <meta property="og:url" content="https://abbyshhek.github.io/Portfolio/">
 <meta property="og:image" content="https://abbyshhek.github.io/Portfolio/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: sticky glass nav, hero (name | character with orbiting skills | role + live status), Right now (job + AI), skills switch, work carousel, earlier roles (quiet), contact. */
@@ -96,7 +98,10 @@ body.tab-mode section:not(.tab-active) { display: none; }
 body.tab-mode section.tab-active { display: block; animation: tabReveal .32s ease both; }
 @keyframes tabReveal { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
 nav .links a[aria-current="page"] { color: var(--ink); border-color: var(--accent); background: linear-gradient(180deg,#173454,#10243D); box-shadow: 0 0 0 1px #4FB3FF30, 0 7px 22px -12px #4FB3FFCC; }
-@media (prefers-reduced-motion: reduce) { body.tab-mode section.tab-active { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  body.tab-mode section.tab-active { animation: none; }
+}
 
 
 /* Hero */
@@ -494,7 +499,7 @@ nav .links a[aria-current="page"] { color: var(--ink); border-color: var(--accen
       <h2>What I'm doing today</h2>
     </div>
     <div class="nowgrid single">
-      <article class="card job rv" data-tags="cisco solarwinds citrix ai network security docs">
+      <article class="card job rv" data-tags="cisco solarwinds ai network docs">
         <p class="kicker">Current role &middot; Jan 2026 &ndash; present</p>
         <h3>Emerson Electric</h3>
         <p class="meta">IT Support Engineer &middot; Brantford, Ontario</p>
@@ -762,7 +767,9 @@ nav .links a[aria-current="page"] { color: var(--ink); border-color: var(--accen
   ];
   var SHORT = ['Copilot', 'AI support', 'PowerShell', 'Azure', 'Cisco', 'SolarWinds', 'Wi-Fi', 'Intune', 'Entra ID', 'Active Dir.', 'SCCM', 'Citrix', 'Security', 'ServiceNow', 'DNS / VPN', 'Docs'];
 
-  var tagged = Array.prototype.slice.call(document.querySelectorAll('.card[data-tags], .erow[data-tags], .pillar[data-tags]'));
+  var roleItems = Array.prototype.slice.call(document.querySelectorAll('.card[data-tags], .erow[data-tags]'));
+  var skillItems = Array.prototype.slice.call(document.querySelectorAll('.pillar[data-tags]'));
+  var tagged = roleItems.concat(skillItems);
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var portsEl = document.getElementById('ports');
   var readout = document.getElementById('readout');
@@ -785,22 +792,25 @@ nav .links a[aria-current="page"] { color: var(--ink); border-color: var(--accen
     Array.prototype.forEach.call(pager.children, function (b) { b.classList.remove('ring'); });
     var sb = document.getElementById('selbar');
     if (i < 0) { sb.classList.remove('show'); idle(); return; }
-    var pre = PORTS[i], r0 = 0, p0 = 0;
-    tagged.forEach(function (el) { if (hasTag(el, pre.tag)) r0++; });
+    var pre = PORTS[i], r0 = 0, g0 = 0, p0 = 0;
+    roleItems.forEach(function (el) { if (hasTag(el, pre.tag)) r0++; });
+    skillItems.forEach(function (el) { if (hasTag(el, pre.tag)) g0++; });
     slides.forEach(function (s) { if (hasTag(s, pre.tag)) p0++; });
-    document.getElementById('selText').innerHTML = 'Showing <b>' + pre.n + '</b> &middot; ' + r0 + ' role' + (r0 === 1 ? '' : 's') + ', ' + p0 + ' project' + (p0 === 1 ? '' : 's');
+    document.getElementById('selText').innerHTML = 'Showing <b>' + pre.n + '</b> &middot; ' + r0 + ' role' + (r0 === 1 ? '' : 's') + ', ' + g0 + ' skill group' + (g0 === 1 ? '' : 's') + ', ' + p0 + ' project' + (p0 === 1 ? '' : 's');
     sb.classList.add('show');
-    var p = PORTS[i], roles = 0, projs = 0, first = -1;
+    var p = PORTS[i], roles = 0, groups = 0, projs = 0;
     tagged.forEach(function (el) {
-      if (hasTag(el, p.tag)) { el.classList.add('hit'); roles++; } else el.classList.add('dim');
+      if (hasTag(el, p.tag)) el.classList.add('hit'); else el.classList.add('dim');
     });
+    roleItems.forEach(function (el) { if (hasTag(el, p.tag)) roles++; });
+    skillItems.forEach(function (el) { if (hasTag(el, p.tag)) groups++; });
     slides.forEach(function (s, k) {
-      if (hasTag(s, p.tag)) { s.classList.add('hitm'); pager.children[k].classList.add('ring'); projs++; if (first < 0) first = k; }
+      if (hasTag(s, p.tag)) { s.classList.add('hitm'); pager.children[k].classList.add('ring'); projs++; }
     });
     p.links.forEach(function (k) { if (btns[k]) btns[k].classList.add('connected'); });
     var connectedNames = p.links.map(function (k) { return PORTS[k].n; });
     var st = p.s === 'focus' ? '<span class="fc">current learning focus</span>' : '<span class="up">professional experience</span>';
-    var msg = '<span class="name">Skill area ' + (i + 1) + '</span> &nbsp;' + st + '<br>' + p.n + '<br>' + roles + ' role' + (roles === 1 ? '' : 's') + ' and ' + projs + ' project' + (projs === 1 ? '' : 's') + ' highlighted.<br><span class="name">Connected skills:</span> ' + connectedNames.join(' · ') + '<br>Tap the port again to clear.';
+    var msg = '<span class="name">Skill area ' + (i + 1) + '</span> &nbsp;' + st + '<br>' + p.n + '<br>' + roles + ' role' + (roles === 1 ? '' : 's') + ', ' + groups + ' skill group' + (groups === 1 ? '' : 's') + ' and ' + projs + ' project' + (projs === 1 ? '' : 's') + ' highlighted.<br><span class="name">Connected skills:</span> ' + connectedNames.join(' · ') + '<br>Tap the port again to clear.';
     readout.innerHTML = msg;
   }
   PORTS.forEach(function (p, i) {
@@ -863,16 +873,17 @@ nav .links a[aria-current="page"] { color: var(--ink); border-color: var(--accen
   var links = Array.prototype.slice.call(nav.querySelectorAll('.links a[href^="#"]'));
   var tabGroups = {
     highlights: ['netlab', 'highlights'],
-    now: ['now', 'earlier'],
+    now: ['now'],
     'emerson-case-study': ['emerson-case-study'],
     skills: ['skills'],
     work: ['work'],
     'how-i-work': ['how-i-work'],
     learning: ['learning'],
+    earlier: ['earlier'],
     contact: ['contact']
   };
   function setTab(id, shouldScroll) {
-    var key = id === 'earlier' ? 'now' : id;
+    var key = id;
     if (!tabGroups[key]) key = 'highlights';
     var visible = tabGroups[key];
     Array.prototype.forEach.call(document.querySelectorAll('body.tab-mode section'), function (panel) {
@@ -880,12 +891,15 @@ nav .links a[aria-current="page"] { color: var(--ink); border-color: var(--accen
     });
     links.forEach(function (a) {
       var href = a.getAttribute('href');
-      var current = href === '#' + key || (key === 'now' && href === '#earlier');
+      var current = href === '#' + key;
       if (current) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     if (shouldScroll) {
       var target = document.getElementById(visible[0]);
-      if (target) window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - 82), behavior: reduce ? 'auto' : 'smooth' });
+      if (target) {
+        var navOffset = nav.getBoundingClientRect().height + 14;
+        window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - navOffset), behavior: reduce ? 'auto' : 'smooth' });
+      }
     }
     onScroll();
   }
@@ -900,7 +914,7 @@ nav .links a[aria-current="page"] { color: var(--ink); border-color: var(--accen
       e.preventDefault();
       var id = a.getAttribute('href').slice(1);
       setTab(id, true);
-      if (history && history.replaceState) history.replaceState(null, '', '#' + (id === 'earlier' ? 'now' : id));
+      if (history && history.replaceState) history.replaceState(null, '', '#' + id);
     });
   });
   var initialTab = (window.location.hash || '#highlights').slice(1);
@@ -931,12 +945,19 @@ nav .links a[aria-current="page"] { color: var(--ink); border-color: var(--accen
   function sizeStage() { var r = stage.getBoundingClientRect(); W = r.width; H = r.height; }
   sizeStage();
   if (window.ResizeObserver) new ResizeObserver(sizeStage).observe(stage); else window.addEventListener('resize', sizeStage);
-  var visible = true;
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(stage);
+  var visible = true, frameId = 0;
+  function startOrbit() { if (visible && !frameId) frameId = requestAnimationFrame(frame); }
+  function stopOrbit() { if (frameId) cancelAnimationFrame(frameId); frameId = 0; }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) {
+      visible = en[0].isIntersecting;
+      if (visible) startOrbit(); else stopOrbit();
+    }).observe(stage);
+  }
 
   var t0 = performance.now();
   function frame(now) {
-    requestAnimationFrame(frame);
+    frameId = 0;
     if (!visible) return;
     var t = (now - t0) / 1000;
     var idleMode = (now - lastMove) > 2500;
@@ -960,8 +981,9 @@ nav .links a[aria-current="page"] { color: var(--ink); border-color: var(--accen
       el.style.zIndex = s > 0 ? 3 : 1;
       el.style.filter = s > 0 ? 'none' : 'blur(0.6px)';
     }
+    if (!reduce) frameId = requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  startOrbit();
 
   /* ---------- copy email ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (btn) {
