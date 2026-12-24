@@ -76,22 +76,26 @@ section { padding-block: 80px 8px; scroll-margin-top: 64px; }
 .rv { transform: translateY(26px); transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
 .rv.in { transform: none; }
 
-/* Nav */
-nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; margin-inline: -16px; padding: 14px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px; background: #060A12CC; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+/* Compact brand + single-row navigation */
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; margin-inline: -16px; padding: 9px 20px; display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 18px; background: #060A12E8; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s; }
 nav.scrolled { border-color: var(--line); }
-nav .mail { font: 400 13px/1.2 var(--font-mono); color: var(--muted); overflow-wrap: anywhere; }
-nav .links { display: flex; flex: 1; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 8px; font: 500 12px/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
-nav .links a { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 9px 12px; border: 1px solid #29435F; border-radius: 6px; background: linear-gradient(180deg, #101D30 0%, #0A1423 100%); color: var(--muted); text-decoration: none; white-space: nowrap; box-shadow: inset 0 1px 0 #FFFFFF0A; transition: color .2s, border-color .2s, background .2s, box-shadow .2s, transform .2s; }
+nav .brand { display: inline-flex; align-items: center; gap: 9px; flex: none; color: var(--ink); text-decoration: none; }
+nav .brand > span { font: 800 22px/1 var(--font-display); letter-spacing: -.06em; }
+nav .brand-dot { color: var(--accent); }
+nav .brand small { color: var(--muted); font: 500 9px/1.2 var(--font-mono); letter-spacing: .1em; }
+nav .links { display: flex; flex: 1; justify-content: flex-end; align-items: center; flex-wrap: nowrap; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; font: 500 11px/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
+nav .links::-webkit-scrollbar { display: none; }
+nav .links a { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 8px 10px; border: 1px solid #29435F; border-radius: 6px; background: linear-gradient(180deg, #101D30 0%, #0A1423 100%); color: var(--muted); text-decoration: none; white-space: nowrap; box-shadow: inset 0 1px 0 #FFFFFF0A; transition: color .2s, border-color .2s, background .2s, box-shadow .2s, transform .2s; }
 nav .links a:hover, nav .links a[aria-current="true"] { color: var(--ink); border-color: var(--accent); background: #142A43; box-shadow: 0 0 0 1px #4FB3FF22, 0 5px 16px -10px #4FB3FFAA; }
 nav .links a:active { transform: translateY(1px); }
-nav .links a[href^="https://outlook.office.com"] { border-color: #3976A8; color: #CDE8FF; }
-.how-tags { margin-top: 4px; }
-.outcome { margin-top: 14px; color: #C9D3E4 !important; font-size: 14px; line-height: 1.55; }
-.outcome strong { color: var(--ok); font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
-.proof { margin-top: 8px; font: 500 12px/1.5 var(--font-mono); }
-.proof a { text-decoration: none; border-bottom: 1px solid #2A5D80; padding-bottom: 2px; }
-.proof a:hover { color: var(--ink); }
-@media (max-width: 560px) { nav .mail { display: none; } nav .links { gap: 7px; width: 100%; justify-content: flex-start; flex-wrap: wrap; } nav .links a { min-height: 36px; padding: 9px 10px; font-size: 10px; } }
+nav .links a.resume-link { border-color: #3976A8; color: #CDE8FF; background: #10243D; }
+@media (max-width: 760px) {
+  nav { align-items: flex-start; flex-direction: column; gap: 8px; padding: 10px 16px 9px; }
+  nav .brand small { font-size: 8px; }
+  nav .links { width: 100%; justify-content: flex-start; gap: 6px; }
+  nav .links a { min-height: 32px; padding: 8px 9px; font-size: 10px; }
+}
+@media (max-width: 380px) { nav .brand small { display: none; } }
 
 /* Distinct tab views */
 body.tab-mode section:not(.tab-active) { display: none; }
@@ -337,8 +341,8 @@ nav .links a[aria-current="page"] { color: var(--ink); border-color: var(--accen
 
 <div class="wrap">
   <nav id="nav" aria-label="Portfolio sections">
-    <span class="mail">Abhishekpunjabi21@yahoo.com</span>
-    <span class="links"><a href="#highlights">Highlights</a><a href="#now">Experience</a><a href="#emerson-case-study">Case Study</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#how-i-work">How I Work</a><a href="#learning">Learning</a><a href="#earlier">Career</a><a href="#contact">Contact</a><a href="https://outlook.office.com/mail/deeplink/compose?to=Abhishekpunjabi21%40yahoo.com&subject=Request%20for%20Your%20Resume&body=Hi%20Abhishek%2C%5Cn%5CnI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20learn%20more%20about%20your%20experience.%20Could%20you%20please%20send%20me%20your%20latest%20resume%3F%5Cn%5CnThank%20you%2C%20and%20I%20look%20forward%20to%20hearing%20from%20you.%5Cn%5CnBest%20regards%2C%5Cn%5BYour%20Name%5D" target="_blank" rel="noopener">Request Resume</a></span>
+    <a class="brand" href="#highlights" aria-label="ABP portfolio overview"><span>ABP<span class="brand-dot">.</span></span><small>IT INFRASTRUCTURE</small></a>
+    <span class="links"><a href="#highlights">Overview</a><a href="#career">Career</a><a href="#emerson-case-study">Case Study</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a class="resume-link" href="https://outlook.office.com/mail/deeplink/compose?to=Abhishekpunjabi21%40yahoo.com&subject=Request%20for%20Your%20Resume&body=Hi%20Abhishek%2C%5Cn%5CnI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20learn%20more%20about%20your%20experience.%20Could%20you%20please%20send%20me%20your%20latest%20resume%3F%5Cn%5CnThank%20you%2C%20and%20I%20look%20forward%20to%20hearing%20from%20you.%5Cn%5CnBest%20regards%2C%5Cn%5BYour%20Name%5D" target="_blank" rel="noopener">Request Resume</a></span>
   </nav>
 
   <header class="hero">
@@ -873,17 +877,14 @@ nav .links a[aria-current="page"] { color: var(--ink); border-color: var(--accen
   var links = Array.prototype.slice.call(nav.querySelectorAll('.links a[href^="#"]'));
   var tabGroups = {
     highlights: ['netlab', 'highlights'],
-    now: ['now'],
+    career: ['now', 'how-i-work', 'work', 'learning', 'earlier'],
     'emerson-case-study': ['emerson-case-study'],
     skills: ['skills'],
-    work: ['work'],
-    'how-i-work': ['how-i-work'],
-    learning: ['learning'],
-    earlier: ['earlier'],
     contact: ['contact']
   };
   function setTab(id, shouldScroll) {
     var key = id;
+    if (['now', 'how-i-work', 'work', 'learning', 'earlier'].indexOf(key) > -1) key = 'career';
     if (!tabGroups[key]) key = 'highlights';
     var visible = tabGroups[key];
     Array.prototype.forEach.call(document.querySelectorAll('body.tab-mode section'), function (panel) {
